@@ -7,6 +7,15 @@ import { reduced } from "./skykit.js";
 
 export const lift = { target: 0, p: 0, vel: 0 };
 
+/* ---------- analytics: GoatCounter events (no-op if the script is blocked) ---------- */
+function track(path, title) {
+  try {
+    window.goatcounter?.count?.({ path, title, event: true });
+  } catch (e) {
+    /* blocked or not loaded yet — fine */
+  }
+}
+
 const DUR_UP = 2.6; // seconds, ground → stars
 const DUR_DOWN = 4.6; // the way back is a long, slow settle
 const dur = (up) => (up ? DUR_UP : DUR_DOWN);
@@ -74,6 +83,7 @@ function whoosh(up) {
 /* ---------- state ---------- */
 let liftTimer = 0;
 export function setSpace(on, { animate = true } = {}) {
+  if (on && animate && lift.target !== 1) track("arcade-open", "Lemon pressed: arcade opened");
   lift.target = on ? 1 : 0;
   clearTimeout(liftTimer);
   if (animate && !reduced()) {
@@ -149,6 +159,7 @@ function renderCabinets() {
 let current = null;
 function play(g) {
   const url = gameUrl(g);
+  track("play-" + g.id, "Played: " + g.title);
   if (g.newTab) {
     // big 3D games want the whole window and the mouse: give them their own tab
     window.open(url, "_blank", "noopener");
