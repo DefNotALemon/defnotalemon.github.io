@@ -60,6 +60,17 @@ export const games = [
     controls: "keyboard · mouse · gamepad",
     newTab: true,
   },
+  {
+    id: "rimrunner",
+    title: "Rimrunner",
+    tag: "space sim · frontier trader",
+    blurb:
+      "Past the last charted lane, every world is a stranger. Fly out, land anywhere, mine it, build it, sell it, and don't speed. The patrol is watching.",
+    accent: ["#ff9a3c", "#5ec8ff"],
+    controls: "keyboard · mouse · gamepad · touch",
+    url: "https://defnotalemon.github.io/rimrunner/",
+    newTab: true,
+  },
 ];
 
 export const gameUrl = (g) => g.url || `./games/${g.id}/index.html`;
