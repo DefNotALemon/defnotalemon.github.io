@@ -70,6 +70,12 @@ const mid = document.createElement("canvas");
 mid.width = 384;
 mid.height = 216;
 const mctx = mid.getContext("2d");
+const small = document.createElement("canvas"); // cheap soften: shrink then stretch back (replaces a per-frame ctx.filter blur)
+small.width = 128;
+small.height = 72;
+const sctx = small.getContext("2d");
+sctx.imageSmoothingQuality = "low";
+mctx.imageSmoothingQuality = "low";
 const aim = { x: 0.5, y: 0.3 }; // smoothed pointer, in 0..1 screen space
 let auroraFrame = 0;
 
@@ -85,7 +91,9 @@ function paintAurora(t, fade = 1, dt = 1 / 60) {
   const still = reduced();
 
   // the pixel pass runs every frame now that it is cheap enough to
-  if (auroraFrame++ % 1 === 0 || still) {
+  // while the camera is moving (lift/landing) every other pixel pass is plenty; the curtain is sliding anyway
+  const moving = lift.p > 0 && lift.p < 1;
+  if (still || !moving || auroraFrame++ % 2 === 0) {
     const d = pixels.data;
     d.fill(0);
     const pull = (aim.x - 0.5) * 0.28;
@@ -135,9 +143,9 @@ function paintAurora(t, fade = 1, dt = 1 / 60) {
 
     // soften once, at buffer size — cheap
     mctx.clearRect(0, 0, mid.width, mid.height);
-    mctx.filter = "blur(4px)";
-    mctx.drawImage(off, 0, 0, mid.width, mid.height);
-    mctx.filter = "none";
+    sctx.clearRect(0, 0, small.width, small.height);
+    sctx.drawImage(off, 0, 0, small.width, small.height);
+    mctx.drawImage(small, 0, 0, mid.width, mid.height);
   }
 
   const sink = (1 - fade) * h * 0.35; // the curtain sags as we climb past it
