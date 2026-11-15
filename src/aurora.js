@@ -76,7 +76,7 @@ let auroraFrame = 0;
 function paintAurora(t, fade = 1, dt = 1 / 60) {
   // ease the pointer so the curtain leans rather than snaps. Time-based (same feel as the
   // old 0.22-per-frame at 60 Hz) so an uneven frame doesn't yank the curtain sideways.
-  const k = 1 - Math.exp(-dt * 2.5);
+  const k = 1 - Math.exp(-dt * 6);
   aim.x += (mouse.x / w - aim.x) * k;
   aim.y += (mouse.y / h - aim.y) * k;
 
@@ -88,8 +88,8 @@ function paintAurora(t, fade = 1, dt = 1 / 60) {
   if (auroraFrame++ % 1 === 0 || still) {
     const d = pixels.data;
     d.fill(0);
-    const pull = (aim.x - 0.5) * 0.1;
-    const lift = (aim.y - 0.4) * 0.05; // pointer low on screen = curtain reaches lower
+    const pull = (aim.x - 0.5) * 0.28;
+    const lift = (aim.y - 0.4) * 0.12; // pointer low on screen = curtain reaches lower
     const ROWS = (BH * 0.96) | 0;
 
     for (let x = 0; x < BW; x++) {
@@ -99,16 +99,16 @@ function paintAurora(t, fade = 1, dt = 1 / 60) {
       // slow drift: the curtain should breathe, not flap
       const shape = n3(u * 2.2 + time * 0.02, time * 0.016);
       const fold = n3(u * 4.8 - time * 0.011, 9.1 + time * 0.009);
-      const flicker = still ? 0 : near * (0.5 + 0.5 * Math.sin(time * 1.2 + x * 0.35)) * 0.08;
+      const flicker = still ? 0 : near * (0.5 + 0.5 * Math.sin(time * 2.5 + x * 0.12)) * 0.3;
       const peak = 0.17 + shape * 0.2 + lift;
-      const spread = 0.12 + fold * 0.1 + near * 0.02;
+      const spread = 0.12 + fold * 0.1 + near * 0.06;
       // a second, fainter band lower in the sky so the curtain fills more of it
       const peak2 = 0.5 + fold * 0.18 - shape * 0.1 + lift;
-      const spread2 = 0.1 + shape * 0.08 + near * 0.015;
-      const strength = (0.16 + shape * 0.2) * (1 + near * 0.15 + flicker * 0.8);
-      const mag = Math.max(0, fold * 1.15 - 0.25 + near * 0.06);
-      const shimmerT = time * (0.18 + near * 0.3);
-      const colPhase = noise(u * 9.5 + near * 0.5, 2.7) * 6.28; // one noise call per column instead of one per pixel
+      const spread2 = 0.1 + shape * 0.08 + near * 0.04;
+      const strength = (0.16 + shape * 0.2) * (1 + near * 0.5 + flicker * 0.8);
+      const mag = Math.max(0, fold * 1.15 - 0.25 + near * 0.2);
+      const shimmerT = time * (0.18 + near * 1.2);
+      const colPhase = noise(u * 9.5 + near * 1, 2.7) * 6.28; // one noise call per column instead of one per pixel
 
       for (let y = 0; y < ROWS; y++) {
         const v = y / BH;
