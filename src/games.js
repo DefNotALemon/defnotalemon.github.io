@@ -10,6 +10,7 @@
 //   itch     — optional itch.io page for this game; adds an "itch.io ↗" link on the cabinet
 //   url      — override if the game lives somewhere else (another repo, another host)
 //   newTab   — true opens the game in its own browser tab instead of the cabinet screen
+//   ownPage  — on phones / the home-screen app, open the game as the page itself (full screen, its own safe areas)
 
 export const games = [
   {
@@ -30,6 +31,7 @@ export const games = [
     accent: ["#ff5a1f", "#7fc8e0"],
     controls: "keyboard · gamepad",
     url: "https://defnotalemon.github.io/tracklayer/",
+    ownPage: true,
   },
   {
     id: "polybius",

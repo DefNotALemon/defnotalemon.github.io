@@ -157,9 +157,20 @@ function renderCabinets() {
 
 /* ---------- the player ---------- */
 let current = null;
+const onPhone = () =>
+  navigator.standalone === true ||
+  matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches ||
+  matchMedia("(pointer: coarse) and (hover: none)").matches;
 function play(g) {
   const url = gameUrl(g);
   track("play-" + g.id, "Played: " + g.title);
+  if ((g.ownPage || g.newTab) && onPhone()) {
+    // phones and the home-screen app: a cabinet frame crops the game and a new tab leaves the app,
+    // so the game takes over the whole page; back returns to the arcade
+    history.replaceState(null, "", location.pathname + location.search + "#arcade");
+    location.assign(url);
+    return;
+  }
   if (g.newTab) {
     // big 3D games want the whole window and the mouse: give them their own tab
     window.open(url, "_blank", "noopener");
@@ -194,7 +205,7 @@ if (m) {
   setSpace(true, { animate: false });
   if (m[2]) {
     const g = games.find((x) => x.id === m[2]);
-    if (g && !g.newTab) play(g);
+    if (g && !g.newTab && !(g.ownPage && onPhone())) play(g);
   }
 }
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("boot-space")));
