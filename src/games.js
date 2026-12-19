@@ -24,10 +24,10 @@ export const games = [
   },
   {
     id: "tracklayer",
-    title: "Tracklayer",
-    tag: "snowmobile courier · survival",
+    title: "TRACK",
+    tag: "snowmobile courier · beta · coming to Steam",
     blurb:
-      "Haul supplies out of a ranger station to cabins buried in the backcountry. Fresh powder drags and burns fuel, your own packed trail runs fast and cheap, and the snow keeps filling it back in.",
+      "Start as a courier with one snowmobile on an Arctic peninsula, end up running the trucks, the plow contracts and the drivers. Fresh powder drags and burns fuel, your own packed trail runs fast, and the snow keeps filling it back in.",
     accent: ["#ff5a1f", "#7fc8e0"],
     controls: "keyboard · gamepad",
     url: "https://defnotalemon.github.io/tracklayer/",
