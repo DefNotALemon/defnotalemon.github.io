@@ -164,9 +164,10 @@ const onPhone = () =>
 function play(g) {
   const url = gameUrl(g);
   track("play-" + g.id, "Played: " + g.title);
-  if ((g.ownPage || g.newTab) && onPhone()) {
-    // phones and the home-screen app: a cabinet frame crops the game and a new tab leaves the app,
-    // so the game takes over the whole page; back returns to the arcade
+  if (g.ownPage || (g.newTab && onPhone())) {
+    // ownPage games (Tracklayer) always take the whole page, no cabinet bar: they carry their own menu back to
+    // the site. On phones and the home-screen app a new tab would leave the app, so newTab games do the same there.
+    // Back returns to the arcade.
     history.replaceState(null, "", location.pathname + location.search + "#arcade");
     location.assign(url);
     return;
@@ -205,7 +206,7 @@ if (m) {
   setSpace(true, { animate: false });
   if (m[2]) {
     const g = games.find((x) => x.id === m[2]);
-    if (g && !g.newTab && !(g.ownPage && onPhone())) play(g);
+    if (g && !g.newTab && !g.ownPage) play(g);
   }
 }
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("boot-space")));
